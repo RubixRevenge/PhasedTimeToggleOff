@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="PhasedTimeToggleOff/PhasedTimeToggleOff.vcxproj" />
+  <Project Path="tests/PhasedTimeToggleOff.Tests.vcxproj" />
+</Solution>
