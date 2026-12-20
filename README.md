@@ -1,28 +1,25 @@
-# PhasedTimeToggleOff
+# Phased Time Toggle Off
 
-This mod allows the user to toggle off the Phased Time power when it is still active.
+Press **Power** again while Phased Time is active and selected to end it early. Let it run and it expires normally. There are no new key bindings or settings.
 
-The planned off switch preserves vanilla activation, duration, magnitude, power consumption, regeneration, and natural expiration. Native cleanup, overlapping effects, input coexistence, and below-cost cancellation are open research gates.
+## Install
 
-## Visual Studio setup
+1. Use **Steam Starfield 1.16.244.0** on Windows x64 with **SFSE 0.2.21** installed separately. The plugin checks the executable and SFSE version at startup.
+2. Download [PhasedTimeToggleOff.7z](https://github.com/RubixRevenge/PhasedTimeToggleOff/releases/download/v1.0.0/PhasedTimeToggleOff.7z) from [Releases](https://github.com/RubixRevenge/PhasedTimeToggleOff/releases). The automatic source archives contain no built plugin.
+3. With Starfield closed, install the 7z in Vortex, enable it and deploy. Launch through SFSE.
 
-Use Visual Studio 2026 Developer PowerShell, MSVC v145 and a Windows SDK selected through `WindowsTargetPlatformVersion=10.0`. Record the exact compiler and SDK versions for every candidate. The solution has Debug and Release x64 configurations.
+For a manual install, extract the archive into the game's Data directory. Check for `Data\SFSE\Plugins\PhasedTimeToggleOff.dll`. No Address Library is required.
 
-The proposed dependency baseline is Steam Starfield 1.16.244 with SFSE v0.2.21 at `48535cc4306ab345252bf740c20a1c6194929b0e`. Obtain the [tagged SFSE source](https://github.com/ianpatt/sfse/tree/v0.2.21) outside this repository, verify its checkout with `git rev-parse HEAD`, and set `SfseInclude` to the directory containing `PluginAPI.h`. The DLL project uses Utility mode when this property is absent and checks for the header when the property is supplied.
+## What to expect
 
-Once implementation and compilation are authorized, the Release DLL entry point is:
+Use the normal Power control to cast. Once time slows, press it again to cancel without a second cast. Watch for normal time to resume. Cancellation was silent in testing.
 
-```powershell
-MSBuild .\PhasedTimeToggleOff\PhasedTimeToggleOff.vcxproj /t:Rebuild /p:Configuration=Release /p:Platform=x64 "/p:SfseInclude=$sfseInclude"
-```
+The Xbox controller test covered activation, natural expiration, cancellation and reactivation with Sense Star Stuff Toggle Off installed. Both toggles worked in that configuration. Cancellation below the normal casting cost, alternate load orders and a separate minimal installation remain unverified.
 
-Once test sources and compilation are authorized, build the standalone offline project directly:
+If it does not load, check `%LOCALAPPDATA%\Starfield\PhasedTimeToggleOff.log` for startup diagnostics. After a game update, check compatibility before enabling the plugin.
 
-```powershell
-MSBuild .\tests\PhasedTimeToggleOff.Tests.vcxproj /t:Rebuild /p:Configuration=Release /p:Platform=x64
-.\x64\Release\PhasedTimeToggleOff.Tests.exe
-```
+To uninstall, close Starfield, remove the mod in Vortex and deploy. For a manual installation remove the plugin DLL and `Data\PTTO_Readme.txt`.
 
-The offline project has no SFSE includes, game dependencies, plugin reference, or third-party test framework. Its future tests must use synthetic inputs and temporary fixtures.
+## Development
 
-Land reviewed changes through a feature branch and PR to `main`. See [packaging requirements](package/README.txt).
+Open [PhasedTimeToggleOff.slnx](PhasedTimeToggleOff.slnx) in Visual Studio 2026. See [build and test instructions](BUILD.md) and [packaging checks](package/README.txt).

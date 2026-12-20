@@ -31,18 +31,27 @@
     <OutDir>$(RepoRoot)$(Platform)\$(Configuration)\</OutDir>
     <IntDir>$(OutDir)obj\$(MSBuildProjectName)\</IntDir>
   </PropertyGroup>
+  <ItemGroup>
+    <ClCompile Include="Plugin.cpp" />
+    <ClCompile Include="Power.cpp" />
+    <ClInclude Include="Install.h" />
+    <ClInclude Include="Runtime.h" />
+    <ClInclude Include="Toggle.h" />
+  </ItemGroup>
   <ItemDefinitionGroup>
     <ClCompile>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <WarningLevel>Level4</WarningLevel>
       <ConformanceMode>true</ConformanceMode>
-      <RuntimeLibrary Condition="'$(Configuration)' == 'Debug'">MultiThreadedDebugDLL</RuntimeLibrary>
-      <RuntimeLibrary Condition="'$(Configuration)' == 'Release'">MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeLibrary Condition="'$(Configuration)' == 'Debug'">MultiThreadedDebug</RuntimeLibrary>
+      <RuntimeLibrary Condition="'$(Configuration)' == 'Release'">MultiThreaded</RuntimeLibrary>
       <TreatWarningAsError>true</TreatWarningAsError>
       <ExceptionHandling>Sync</ExceptionHandling>
       <AdditionalIncludeDirectories>$(SfseInclude);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalOptions Condition="'$(Configuration)' == 'Release'">/Brepro /PDBALTPATH:%_PDB% %(AdditionalOptions)</AdditionalOptions>
       <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
       <ImportLibrary>$(IntDir)$(TargetName).lib</ImportLibrary>
@@ -51,6 +60,6 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <Target Name="ValidateSfseInclude" BeforeTargets="PrepareForBuild" Condition="'$(SfseInclude)' != ''">
     <Error Condition="!Exists('$(SfseInclude)\PluginAPI.h')" Text="SfseInclude must point to the pinned SFSE directory containing PluginAPI.h." />
-    <Error Condition="'@(ClCompile)' == ''" Text="The DLL project is configured but has no authorized implementation sources yet." />
+    <Error Condition="'@(ClCompile)' == ''" Text="The DLL project is configured but has no implementation sources." />
   </Target>
 </Project>
