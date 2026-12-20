@@ -1,0 +1,7 @@
+* text=auto
+*.slnx text eol=crlf
+*.vcxproj text eol=crlf
+*.filters text eol=crlf
+*.ps1 text eol=crlf
+*.md text eol=lf
+package/PTTO_Readme.txt -text whitespace=cr-at-eol
