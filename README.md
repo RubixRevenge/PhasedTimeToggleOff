@@ -20,6 +20,10 @@ If it does not load, check `%LOCALAPPDATA%\Starfield\PhasedTimeToggleOff.log` fo
 
 To uninstall, close Starfield, remove the mod in Vortex and deploy. For a manual installation remove the plugin DLL and `Data\PTTO_Readme.txt`.
 
+## Permissions
+
+See [Permissions](PERMISSIONS.md) for personal use, redistribution, ports and derivative works.
+
 ## Development
 
 Open [PhasedTimeToggleOff.slnx](PhasedTimeToggleOff.slnx) in Visual Studio 2026. See [build and test instructions](BUILD.md) and [packaging checks](package/README.txt).
